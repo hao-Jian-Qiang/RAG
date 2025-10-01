@@ -1,0 +1,173 @@
+{
+  "chart_library": [
+    {
+      "chart_name": "柱状图",
+      "aliases": ["条形图", "Bar Chart"],
+      "description": "使用高度或长度来比较不同类别的数据值。",
+      "data_requirements": {
+        "min_variables": 1,
+        "max_variables": 2,
+        "variable_types": [
+          {
+            "role": "x_axis",
+            "type": ["categorical"]
+          },
+          {
+            "role": "y_axis",
+            "type": ["numerical"]
+          }
+        ]
+      },
+      "analysis_goals": ["comparison", "ranking"],
+      "best_for": ["比较少量类别之间的数值差异"],
+      "avoid_when": ["类别过多时（超过10个）", "需要显示趋势时"],
+      "pros": ["直观易懂", "比较效果明显"],
+      "cons": ["类别过多时显得拥挤"],
+      "related_charts": ["分组柱状图", "堆叠柱状图"],
+      "example_code": {
+        "python_seaborn": "sns.barplot(x='category', y='value', data=df)",
+        "javascript_echarts": "type: 'bar'"
+      },
+      "vector_embedding_text": "柱状图是一种用于比较不同类别数据值的图表，通过矩形条的高度来显示数值大小，非常适用于展示离散数据的对比情况，例如不同产品的销售额、不同城市的人口数量等。它不适合展示连续数据的趋势。"
+    },
+    {
+      "chart_name": "折线图",
+      "aliases": ["线图", "Line Chart", "Line Plot"],
+      "description": "通过数据点之间的连线展示数据随时间或其他连续变量的变化趋势。",
+      "data_requirements": {
+        "min_variables": 2,
+        "max_variables": 3,
+        "variable_types": [
+          {
+            "role": "x_axis",
+            "type": ["temporal", "numerical", "ordinal"]
+          },
+          {
+            "role": "y_axis",
+            "type": ["numerical"]
+          },
+          {
+            "role": "group",
+            "type": ["categorical"],
+            "optional": true
+          }
+        ]
+      },
+      "analysis_goals": ["trend", "change_over_time", "pattern"],
+      "best_for": ["显示数据随时间的变化趋势", "展示连续数据的波动规律", "比较多个时间序列"],
+      "avoid_when": ["x轴为无序的分类数据时", "数据点很少且没有明显趋势时"],
+      "pros": ["清晰展示变化趋势", "适合展示长期模式", "可以同时显示多条线进行比较"],
+      "cons": ["对异常值敏感", "数据点过少时可能误导"],
+      "related_charts": ["面积图", "阶梯图", "平滑曲线图"],
+      "example_code": {
+        "python_seaborn": "sns.lineplot(x='time', y='value', data=df)",
+        "javascript_echarts": "type: 'line'"
+      },
+      "vector_embedding_text": "折线图是展示数据趋势和变化模式的理想选择，特别适用于时间序列数据。它通过连接各个数据点形成线条，清晰地显示数据的上升、下降或波动趋势。常用于股票价格走势、网站流量变化、销售额月度统计等场景。折线图要求x轴数据是有序的，如时间、顺序等。"
+    },
+    {
+      "chart_name": "散点图",
+      "aliases": ["散点图", "Scatter Plot", "Scatter Chart"],
+      "description": "通过在直角坐标系中绘制点来展示两个连续变量之间的关系。",
+      "data_requirements": {
+        "min_variables": 2,
+        "max_variables": 4,
+        "variable_types": [
+          {
+            "role": "x_axis",
+            "type": ["numerical"]
+          },
+          {
+            "role": "y_axis",
+            "type": ["numerical"]
+          },
+          {
+            "role": "size",
+            "type": ["numerical"],
+            "optional": true
+          },
+          {
+            "role": "color",
+            "type": ["categorical", "numerical"],
+            "optional": true
+          }
+        ]
+      },
+      "analysis_goals": ["relationship", "correlation", "clustering", "outlier_detection"],
+      "best_for": ["探索两个变量之间的关系", "检测变量间的相关性", "发现数据中的聚类或异常值"],
+      "avoid_when": ["变量为分类数据时", "数据量非常少时"],
+      "pros": ["直观显示变量关系", "可以发现非线性关系", "适合大数据集"],
+      "cons": ["数据点重叠时难以分辨", "不适合精确读取具体数值"],
+      "related_charts": ["气泡图", "热力图", "hexbin图"],
+      "example_code": {
+        "python_seaborn": "sns.scatterplot(x='variable1', y='variable2', data=df)",
+        "javascript_echarts": "type: 'scatter'"
+      },
+      "vector_embedding_text": "散点图是探索两个连续变量之间关系的经典图表，每个点代表一个观测值。通过点的分布模式可以判断变量间是否存在正相关、负相关或无相关关系。散点图还能帮助识别数据中的聚类、异常值和数据分布密度。常用于分析身高体重关系、广告投入与销售额关联、客户年龄与消费金额等场景。"
+    },
+    {
+      "chart_name": "饼图",
+      "aliases": ["圆形图", "Pie Chart"],
+      "description": "通过扇形面积展示各部分在整体中的占比关系。",
+      "data_requirements": {
+        "min_variables": 1,
+        "max_variables": 2,
+        "variable_types": [
+          {
+            "role": "categories",
+            "type": ["categorical"]
+          },
+          {
+            "role": "values",
+            "type": ["numerical"]
+          }
+        ]
+      },
+      "analysis_goals": ["composition", "proportion", "part_to_whole"],
+      "best_for": ["显示各部分在整体中的占比", "类别数量较少时（通常不超过6个）", "强调某个重要组成部分"],
+      "avoid_when": ["类别数量过多时", "需要精确比较各部分大小时", "各部分占比相近时"],
+      "pros": ["直观显示整体与部分关系", "大众熟悉度高", "适合展示简单占比"],
+      "cons": ["难以比较相似大小的扇形", "类别过多时难以阅读", "不适合展示变化趋势"],
+      "related_charts": ["环形图", "堆叠条形图", "百分比堆叠面积图"],
+      "example_code": {
+        "python_seaborn": "plt.pie(df['values'], labels=df['categories'])",
+        "javascript_echarts": "type: 'pie'"
+      },
+      "vector_embedding_text": "饼图用于展示整体中各组成部分的比例关系，通过扇形角度大小来表示数值占比。饼图最适合展示2-6个类别的占比情况，能够快速传达'部分占整体多少'的概念。常用于市场份额分析、预算分配、调查结果比例等场景。但饼图在比较相似大小的类别或类别过多时效果较差，此时建议使用条形图替代。"
+    },
+    {
+      "chart_name": "热力图",
+      "aliases": ["颜色矩阵", "Heatmap", "Heat Map"],
+      "description": "使用颜色深浅在矩阵中展示数据值的密度或强度。",
+      "data_requirements": {
+        "min_variables": 3,
+        "max_variables": 3,
+        "variable_types": [
+          {
+            "role": "x_axis",
+            "type": ["categorical"]
+          },
+          {
+            "role": "y_axis",
+            "type": ["categorical"]
+          },
+          {
+            "role": "value",
+            "type": ["numerical"]
+          }
+        ]
+      },
+      "analysis_goals": ["density", "intensity", "pattern_recognition", "correlation"],
+      "best_for": ["展示二维数据的密度分布", "显示变量间的相关性矩阵", "识别数据中的热点区域"],
+      "avoid_when": ["数据维度不是二维矩阵时", "颜色对比度不够明显时"],
+      "pros": ["直观显示数据密度", "适合大量数据的模式识别", "可以压缩展示高维信息"],
+      "cons": ["无法精确读取具体数值", "对色盲用户不友好"],
+      "related_charts": ["等高线图", "二维密度图", "树状图"],
+      "example_code": {
+        "python_seaborn": "sns.heatmap(data=correlation_matrix, annot=True)",
+        "javascript_echarts": "type: 'heatmap'"
+      },
+      "vector_embedding_text": "热力图通过颜色变化来可视化矩阵数据的值大小，颜色越深通常表示数值越大。热力图非常适合展示相关性矩阵、地理数据密度、时间周期模式等。在网页分析中常用于显示用户点击热点，在数据分析中用于展示变量相关性。热力图能够快速识别数据中的高值区域和低值区域，但需要谨慎选择颜色方案以确保可读性。"
+    }
+  ]
+}
